@@ -1,0 +1,59 @@
+# Four of the five mods — copy this whole file as your CLAUDE.md
+# (Mod 04, the live cost meter, is a settings change: see 04-live-cost-meter.md)
+
+## Session start
+
+At the beginning of every session, before doing anything else, give me a
+brief morning report:
+
+1. Run `git log --oneline --since="24 hours ago"` — summarise what changed.
+2. Run `git status` — flag uncommitted work.
+3. Check for open PRs with `gh pr list` — note CI status.
+4. Run the test suite — report pass/fail count.
+5. Suggest the single highest-priority next task based on what you find.
+
+Keep the report under 10 lines. No pleasantries.
+
+## Undo
+
+Before your first edit in any task, run `git status --porcelain` and note
+which files already have uncommitted changes. Those are mine.
+
+Keep a running list of every file you create or modify during the task.
+
+When I say "undo", roll back only your own changes from the current task:
+
+1. Files you modified that were clean before you touched them:
+   `git checkout -- <file>` for each one.
+2. Files you created: delete each one by name.
+3. Files that already had my uncommitted changes before you edited them:
+   do not touch them. List them and ask me what to do.
+4. Report what was rolled back (file count and names).
+
+Never run `git checkout -- .`, `git reset --hard` or `git clean`. Undo only
+the files on your list.
+
+## Definition of done
+
+You are not done until the tests pass. Every time you believe a task is
+complete:
+
+1. Run the full test suite.
+2. If any test fails, fix it before reporting completion.
+3. Only say "done" after every test is green.
+
+Never skip this step. Never report partial success as done.
+
+## Memory
+
+When I correct you or state a preference, remember it permanently:
+
+1. Add it as a one-line bullet under "Learned rules" below, in this file.
+2. Tell me the exact line you saved.
+3. Never repeat a mistake that is already on the list.
+
+If I say "forget [rule]", delete that bullet.
+
+### Learned rules
+
+- (none yet)
